@@ -1,0 +1,61 @@
+import ("math");
+
+value wajehaa $value a $~
+start
+print(a);
+stop
+
+value main
+
+start
+{" this is a multi-line comment "}
+{single-line comment}
+
+value age : 25;
+word name : "Taha";
+
+try $ age < 18$~
+start
+    print("Eligible");
+stop
+alt
+start
+    print("Not Eligible");
+stop
+
+switch $age$~
+start
+    case 18 :
+        print("Just Adult");
+    case 25 :
+        print("Mid Age");
+    default :
+        print("Other");
+stop
+
+value y : 20;
+
+null greet$$~
+start
+    print("Hello from Trilex!");
+stop
+
+greet$$~;
+
+value num : 1;
+
+count $value num:1 to 5; num++$~
+{for loop}
+ start
+    print("Count : ", num);
+stop
+
+value arr[4] : [25+45];
+value arr1[2][2] : [1,2,3,4];
+
+count $ value i:1 to 4;i++$~
+start
+print(arr[i]);
+stop
+
+stop

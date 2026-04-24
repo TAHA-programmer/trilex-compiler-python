@@ -1,0 +1,14 @@
+null main
+start
+    value arr[4] : [1,2,3,4];
+    value array[2][2] : [[1,2],[3,4]];
+    print(array[1][2]);
+    
+    count $ value num :1 to 5; num++ $~
+    start
+        null greet$$~
+        start
+        print("Hello from Trilex!");
+        stop
+    stop
+stop

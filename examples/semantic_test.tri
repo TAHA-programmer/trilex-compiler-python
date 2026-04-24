@@ -1,0 +1,30 @@
+import ("math");
+
+null greet$$~
+    start
+        print("hello");
+    stop
+    
+value main
+start
+                { ERROR: x used before declaration }
+
+    value x : 10;
+    print(x);            { OK }
+
+     x : 20;        { ERROR: redefinition in same scope }
+
+    try $ x > 5$~
+    start
+        value y : 1;
+        print(y);        { OK }
+        y : 2;     { ERROR: redefinition in same inner scope }
+    stop
+    alt
+    start
+                { ERROR: y not visible here (declared in then-block) }
+    stop
+
+    greet$$~;            { ERROR: greet called before declaration (since defined later) }
+
+stop

@@ -1,0 +1,24 @@
+null main
+start
+
+value x: 10;
+value y : 1;
+
+count $ value num :1 to 5; num++ $~
+    start
+
+        try $ x > 5 $~
+    start
+        print(y);
+        y : 2;
+    stop
+
+    alt
+    start
+         print(y);
+    stop
+    y: "100" ;
+    stop
+
+value y : 1;
+stop

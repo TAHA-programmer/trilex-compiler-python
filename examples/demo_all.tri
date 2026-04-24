@@ -1,0 +1,119 @@
+import ("math");
+import ("io");
+
+value sumTwoValues$value a, value b $~
+start
+    give a + b;
+stop
+
+logic isAdult $ value age $~
+start
+    try $ age < 18 $~
+    start
+        give invalid;
+    stop
+    alt
+    start
+        give valid;
+    stop
+stop
+
+null greet$$~
+start
+    print("Hello from Trilex!");
+stop
+
+null main
+start
+{" Demo of Trilex language features:
+   declarations, arrays, loops,
+   functions, switch, if/else "}
+{ single-line style comment }
+
+    { ---------- Basic declarations & DI ---------- }
+
+    value age : 25;
+    word name : "Taha";
+    logic adultFlag : invalid;
+    frac tempFrac : 2.5;
+    dfrac bigFrac : 1.23e+4;
+    final value MAX_COUNT : 5;
+    fixed word appName : "TrilexApp";
+
+    {---------- Arrays: 1D and 2D ---------- }
+
+    value marks[4] : [10, 20, 30, 40];      { 1D array with init }
+    value table[2][2] : [[1,2],[3,4]];      { 2D array with init }
+    value singleDim[3];                     { 1D array without init }
+    value twoDim[2][3];                     { 2D array without init }
+
+    { ---------- Input / Output ---------- }
+
+    read(name);
+    print("Hello, ", name);
+
+    { ---------- While-style loop: check ---------- }
+
+    value i : 0;
+
+    check $ i < 4 $~
+    start
+        print("marks[", i, "] = ", marks[i]);
+        i++;
+    stop
+
+    { ---------- For-style loops: count ---------- }
+    { with declaration in header }
+
+    count $ value j:1 to MAX_COUNT; j++ $~
+    start
+        print("j in for-loop (decl header) : ", j);
+    stop
+
+    { with assignment in header }
+
+    value k : 0;
+
+    count $ k:0 to 3; k++ $~
+    start
+        print("k in for-loop (assign header) : ", k);
+    stop
+
+    { ---------- Switch with cases and default ---------- }
+
+    value choice : 2;
+
+    switch $ choice $~
+    start
+        case 1 :
+            print("Choice is one");
+            exit;
+        case 2 :
+            print("Choice is two");
+            next;
+        default :
+            print("Choice is something else");
+    stop
+
+    { ---------- If / else using try / alt ---------- }
+
+    try $ age < 18 $~
+    start
+        print("Minor");
+    stop
+    alt
+    start
+        print("Adult");
+    stop
+
+    { ---------- Function calls (statement + expression) ---------- }
+
+    value result : sumTwoValues$ 10, 20 $~;
+    adultFlag : isAdult$ age $~;
+
+    greet$$~;
+
+    print("Result of sumTwoValues(10, 20) = ", result);
+    print("table[0][1] = ", table[0][1]);
+
+stop
